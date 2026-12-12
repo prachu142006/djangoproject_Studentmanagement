@@ -17,18 +17,18 @@ def student_create(request):
             form.save()
             return redirect('student_list')
 
-        else:
-            form = StudentForm()
+    else:
+       form = StudentForm()
 
 
-        return render(
+    return render(
             request,
             'student_form.html',
             {'form':form}
         )
 
 #class based view
-class studentListView(ListView):
+class StudentListView(ListView):
     model = Student
     template_name = 'student_list.html'
     context_object_name = 'students'
